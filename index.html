@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Content Generator - Text & Image Generation Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>✨ AI Content Generator</h1>
+            <p class="subtitle">AI-Powered Text Enhancement & Image Generation</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="text-workflow">📝 Text Enhancement</button>
+            <button class="tab-btn" data-tab="image-workflow">🖼️ Image Generation</button>
+        </div>
+
+        <!-- TEXT WORKFLOW -->
+        <div id="text-workflow" class="tab-content active">
+            <div class="workflow-section">
+                <h2>Text Enhancement Workflow</h2>
+                <div class="step-indicator">
+                    <div class="step active">
+                        <span class="step-num">1</span>
+                        <span class="step-name">Input</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">2</span>
+                        <span class="step-name">Enhance</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">3</span>
+                        <span class="step-name">Generate Image</span>
+                    </div>
+                </div>
+
+                <!-- STEP 1: Input -->
+                <div class="section-box">
+                    <h3>Step 1: Input Your Text Prompt</h3>
+                    <textarea 
+                        id="textInput" 
+                        placeholder="Enter your text prompt here... (e.g., 'A colorful sunset over mountains')"
+                        rows="4"
+                    ></textarea>
+                    <button class="btn btn-primary" onclick="analyzeText()">
+                        <span class="loader-icon" id="analyze-loader"></span>
+                        Analyze & Enhance Text
+                    </button>
+                </div>
+
+                <!-- STEP 2: Analysis & Enhancement -->
+                <div id="analyzeResults" class="section-box hidden">
+                    <h3>Step 2: Text Analysis & Enhancement</h3>
+                    
+                    <div class="analysis-result">
+                        <h4>Analysis Results:</h4>
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <label>Detected Tone:</label>
+                                <span id="analyzedTone" class="result-value">-</span>
+                            </div>
+                            <div class="result-item">
+                                <label>Intent:</label>
+                                <span id="analyzedIntent" class="result-value">-</span>
+                            </div>
+                            <div class="result-item">
+                                <label>Objects Detected:</label>
+                                <span id="analyzedObjects" class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="enhancement-result">
+                        <h4>Enhanced Prompt:</h4>
+                        <textarea 
+                            id="enhancedPrompt" 
+                            rows="4"
+                            readonly
+                        ></textarea>
+                        <p class="info-text">This enhanced prompt is optimized for image generation APIs.</p>
+                    </div>
+
+                    <button class="btn btn-success" onclick="approveAndGenerate()">
+                        <span class="loader-icon" id="generate-loader"></span>
+                        Approve & Generate Images
+                    </button>
+                </div>
+
+                <!-- STEP 3: Generated Images -->
+                <div id="generatedImages" class="section-box hidden">
+                    <h3>Step 3: Generated Images</h3>
+                    <div class="image-grid" id="imageGrid">
+                        <!-- Images will be added here -->
+                    </div>
+                    <button class="btn btn-secondary" onclick="resetTextWorkflow()">
+                        Start Over
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- IMAGE WORKFLOW -->
+        <div id="image-workflow" class="tab-content">
+            <div class="workflow-section">
+                <h2>Image Generation & Analysis Workflow</h2>
+                <div class="step-indicator">
+                    <div class="step active">
+                        <span class="step-num">1</span>
+                        <span class="step-name">Upload/Input</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">2</span>
+                        <span class="step-name">Analyze</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">3</span>
+                        <span class="step-name">Generate Variations</span>
+                    </div>
+                </div>
+
+                <!-- STEP 1: Upload Image -->
+                <div class="section-box">
+                    <h3>Step 1: Upload or Enter Image URL</h3>
+                    
+                    <div class="upload-options">
+                        <div class="upload-box">
+                            <input 
+                                type="file" 
+                                id="imageInput" 
+                                accept="image/*"
+                                onchange="handleImageUpload(event)"
+                            />
+                            <label for="imageInput" class="file-label">
+                                📤 Click to Upload Image
+                            </label>
+                        </div>
+                        <div class="divider">OR</div>
+                        <input 
+                            type="text" 
+                            id="imageUrl" 
+                            placeholder="Enter image URL..."
+                            class="url-input"
+                        />
+                    </div>
+
+                    <button class="btn btn-primary" onclick="analyzeImage()">
+                        <span class="loader-icon" id="image-analyze-loader"></span>
+                        Analyze Image
+                    </button>
+                </div>
+
+                <!-- STEP 2: Image Analysis -->
+                <div id="imageAnalysis" class="section-box hidden">
+                    <h3>Step 2: Image Analysis Results</h3>
+                    
+                    <div class="image-preview">
+                        <img id="previewImage" src="" alt="preview" />
+                    </div>
+
+                    <div class="analysis-result">
+                        <h4>Detected Elements:</h4>
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <label>Objects Found:</label>
+                                <span id="detectedObjects" class="result-value">-</span>
+                            </div>
+                            <div class="result-item">
+                                <label>Theme:</label>
+                                <span id="detectedTheme" class="result-value">-</span>
+                            </div>
+                            <div class="result-item">
+                                <label>Style:</label>
+                                <span id="detectedStyle" class="result-value">-</span>
+                            </div>
+                            <div class="result-item">
+                                <label>Color Palette:</label>
+                                <span id="colorPalette" class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="generated-prompt">
+                        <h4>Generated Description Prompt:</h4>
+                        <textarea 
+                            id="descriptionPrompt" 
+                            rows="3"
+                            readonly
+                        ></textarea>
+                    </div>
+
+                    <div class="style-options">
+                        <h4>Generate Variations In Different Styles:</h4>
+                        <div class="style-buttons">
+                            <button class="style-btn active" data-style="realistic">Realistic</button>
+                            <button class="style-btn" data-style="artistic">Artistic</button>
+                            <button class="style-btn" data-style="anime">Anime</button>
+                            <button class="style-btn" data-style="abstract">Abstract</button>
+                            <button class="style-btn" data-style="vintage">Vintage</button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-success" onclick="generateVariations()">
+                        <span class="loader-icon" id="variation-loader"></span>
+                        Generate Variations
+                    </button>
+                </div>
+
+                <!-- STEP 3: Image Variations -->
+                <div id="generateVariations" class="section-box hidden">
+                    <h3>Step 3: Generated Image Variations</h3>
+                    <div class="image-grid" id="variationGrid">
+                        <!-- Variations will be added here -->
+                    </div>
+                    <button class="btn btn-secondary" onclick="resetImageWorkflow()">
+                        Start Over
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>AI Content Generator &copy; 2024 | AI-Powered Content Generation | <a href="https://github.com" target="_blank">View on GitHub</a></p>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

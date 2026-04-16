@@ -1,0 +1,62 @@
+# API Keys and Secrets
+config.js
+.env
+.env.local
+.env.*.local
+secrets/
+keys/
+
+# Node modules
+node_modules/
+package-lock.json
+yarn.lock
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.sublime-project
+.sublime-workspace
+*.iml
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+
+# Build and Distribution
+dist/
+build/
+out/
+
+# OS files
+Thumbs.db
+.Thumbs.db
+.AppleDouble
+
+# Firebase
+.firebase/
+.firebaserc
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# Cache
+.cache/
+.eslintcache
+
+# Database
+*.db
+*.sqlite
+*.sqlite3

@@ -1,0 +1,38 @@
+{
+  "name": "pearmedia",
+  "version": "1.0.0",
+  "description": "AI-powered text enhancement and image generation web application",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx http-server",
+    "dev": "live-server",
+    "build": "echo 'No build needed for static site'",
+    "test": "echo 'Tests not configured'",
+    "lint": "echo 'Linting not configured'"
+  },
+  "keywords": [
+    "ai",
+    "text-enhancement",
+    "image-generation",
+    "api-integration",
+    "nlp",
+    "machine-learning",
+    "generative-ai"
+  ],
+  "author": "Pear Media",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/pearmedia"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/pearmedia/issues"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/pearmedia#readme"
+}
